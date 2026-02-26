@@ -1,42 +1,97 @@
-#root {
-  max-width: 1280px;
-  margin: 0 auto;
-  padding: 2rem;
-  text-align: center;
+@import url("https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap");
+
+/* WARNING***
+Dar uma olhada melhor nesse ponto dos DARK/LIGHT TEME 
+*/
+
+:root {
+  /* --- PRIMARY --- */
+  --green500: hsl(163, 72%, 41%);
+  --red500: hsl(356, 69%, 56%);
+
+  /* --- Light Mode Colors --- */
+  --bg-primary: hsl(0, 100%, 100%);
+  --bg-top-pattern: hsl(225, 100%, 98%);
+  --card-bg: hsl(227, 47%, 96%);
+  --text-primary: hsl(228, 12%, 44%);
+  --text-secondary: hsl(230, 17%, 14%);
+  --toggle-bg: hsl(230, 22%, 74%);
+
+  /* --- Font Weights ---*/
+  --regular: 400;
+  --bold: 700;
 }
 
-.logo {
-  height: 6em;
-  padding: 1.5em;
-  will-change: filter;
-  transition: filter 300ms;
-}
-.logo:hover {
-  filter: drop-shadow(0 0 2em #646cffaa);
-}
-.logo.react:hover {
-  filter: drop-shadow(0 0 2em #61dafbaa);
-}
-
-@keyframes logo-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
+[data-theme="dark"] {
+  --bg-primary: hsl(230, 17%, 14%);
+  --bg-top-pattern: hsl(232, 19%, 15%);
+  --card-bg: hsl(228, 28%, 20%);
+  --text-primary: hsl(230, 22%, 74%);
+  --text-secondary: hsl(0, 100%, 100%);
+  --toggle-bg: linear-gradient(
+    to right,
+    hsl(210, 79%, 56%),
+    hsl(146, 68%, 55%)
+  );
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  a:nth-of-type(2) .logo {
-    animation: logo-spin infinite 20s linear;
-  }
+* {
+  font-size: 14px;
+  font-family: "Inter", sans-serif;
+  font-optical-sizing: auto;
+  font-weight: 400;
+  font-style: normal;
+  color: var(--text-primary);
+
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
 }
 
-.card {
-  padding: 2em;
+body {
+  /* Sempre ZERAR a margem pois alguns navegadores vem como padrão */
+  margin: 0;
+  width: 100%;
+  min-height: 100vh;
+
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  /* Entender esse transition */
+  transition: background-color 0.3s ease;
 }
 
-.read-the-docs {
-  color: #888;
+.dashboard-container {
+  /* O Position e o Display controlam coisas DIFERENTES */
+  position: relative;
+  z-index: 1;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  /* Não é recomendado usar o align-items */
+  /* align-items: center; */
+  gap: 3rem;
+
+  /* REVISAR ESSES TREM DE PADDING,MARGIN E TALS */
+  /* Revisar esse conceito de responsividade tambem */
+  width: 90%;
+  max-width: 1110px; /* trava em monitores grander */
+  margin: 0 auto; /* Centraliza a caixa na tela */
+
+  padding: 2rem 0;
+}
+
+/* Dar uma estudada nesse backgorund do header */
+.bg-top-pattern {
+  position: absolute; /* Tira o fluxo normal da pag nessa parte */
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 30%;
+  background-color: var(--bg-top-pattern);
+  transition: background-color 0.3s ease;
+  border-bottom-left-radius: 20px;
+  border-bottom-right-radius: 20px;
+  /* Joga pra "tras" de todo o conteudo" */
+  z-index: -1;
 }

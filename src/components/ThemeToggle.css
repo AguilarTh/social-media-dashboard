@@ -1,0 +1,41 @@
+.toggle-container {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.toggle-labble {
+  color: var(--text-primary);
+  font-weight: 700;
+  font: 0.9rem;
+}
+
+.toggle-button {
+  border: none;
+  cursor: pointer;
+
+  width: 48px;
+  height: 24px;
+  /* Metade da Altura -> formato de "pilula" */
+  border-radius: 24px;
+  background: var(--toggle-bg);
+
+  display: flex;
+  align-items: center;
+  padding: 3px;
+}
+
+.toggle-circle {
+  width: 18px;
+  height: 18px;
+  background-color: var(--bg-primary);
+  border-radius: 50%;
+
+  /* Entender melhor */
+  transition: transform 0.3s ease;
+}
+
+.toggle-circle.active {
+  /* "Empurra" a bolinha p/ direita */
+  transform: translate(24px);
+}

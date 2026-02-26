@@ -1,0 +1,16 @@
+.overview-container {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.overview-tittle {
+  font-size: 1.7rem;
+  font-weight: var(--bold);
+}
+
+.overview-grid {
+  display: grid;
+  gap: 2rem;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+}

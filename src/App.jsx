@@ -1,35 +1,38 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from '/vite.svg'
-import './App.css'
+import { useEffect, useState } from "react";
+import "./App.css";
+import FollowersGrid from "./components/FollowersGrid";
+import Header from "./components/Header";
+import OverviewSection from "./components/OverviewSection";
 
 function App() {
-  const [count, setCount] = useState(0)
+  // State do DarkMode habitando o App.jsx // Começa no Light
+  const [isDark, setIsDark] = useState(false);
 
+  // Função Inversora
+  // Reentender essas Arrwofuctions
+  const toggleTheme = () => {
+    setIsDark(!isDark);
+  };
+
+  // Função Que Altera a tag da classe
+  // Entender BEMMM MELHOR
+  useEffect(() => {
+    if (isDark) {
+      document.documentElement.setAttribute("data-theme", "dark");
+    } else {
+      document.documentElement.setAttribute("data-theme", "light");
+    }
+  }, [isDark]); // Array para o React Observar
   return (
     <>
-      <div>
-        <a href="https://vite.dev" target="_blank">
-          <img src={viteLogo} className="logo" alt="Vite logo" />
-        </a>
-        <a href="https://react.dev" target="_blank">
-          <img src={reactLogo} className="logo react" alt="React logo" />
-        </a>
-      </div>
-      <h1>Vite + React</h1>
-      <div className="card">
-        <button onClick={() => setCount((count) => count + 1)}>
-          count is {count}
-        </button>
-        <p>
-          Edit <code>src/App.jsx</code> and save to test HMR
-        </p>
-      </div>
-      <p className="read-the-docs">
-        Click on the Vite and React logos to learn more
-      </p>
+      <div className="bg-top-pattern"></div>
+      <main className="dashboard-container">
+        <Header isDark={isDark} toggleTheme={toggleTheme} />
+        <FollowersGrid />
+        <OverviewSection />
+      </main>
     </>
-  )
+  );
 }
 
-export default App
+export default App;

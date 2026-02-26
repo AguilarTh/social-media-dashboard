@@ -1,0 +1,91 @@
+.card-container {
+  background-color: var(--card-bg);
+
+  /* Conferir melhor depois sobre as bordas */
+  border-top: 4px solid red;
+  border-radius: 5px;
+
+  /* Quando colocamos column oque vai centralizar é o align-items */
+  /* Dar uma estudada melhor */
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 1.5rem;
+  padding: 2rem 0;
+  /* Essa é a melhor forma? */
+  max-width: 250px;
+}
+
+.social-media-type {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.social-media-type p {
+  font-weight: var(--bold);
+}
+
+.followers-box {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.number-followers-box {
+  font-size: 3.3rem;
+  font-weight: var(--bold);
+  color: var(--text-secondary);
+}
+
+.followers-text-box {
+  letter-spacing: 4px;
+}
+
+.followers-update {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.followers-update p {
+  font-weight: var(--bold);
+}
+
+.followers-update.up p {
+  color: var(--green500);
+}
+
+.followers-update.down p {
+  color: var(--red500);
+}
+
+/* PERSONALIZAÇÕES DE CADA PLATAFORMA */
+
+.card-container.facebook {
+  border-top-color: hsl(208, 92%, 53%);
+}
+
+.card-container.twitter {
+  border-top-color: hsl(203, 89%, 53%);
+}
+
+/* O border-color espera apenas UMA unica cor, para colocar um degrade tem q fazer algo diferente */
+.card-container.instagram {
+  border-top: 4px solid; /* Define a espessura */
+  border-image-source: linear-gradient(
+    to right,
+    hsl(37, 97%, 70%),
+    hsl(5, 77%, 71%),
+    hsl(329, 70%, 58%)
+  );
+  border-image-slice: 1; /* Necessário para o gradiente aparecer */
+}
+
+.card-container.youtube {
+  border-top-color: hsl(348, 97%, 39%);
+}

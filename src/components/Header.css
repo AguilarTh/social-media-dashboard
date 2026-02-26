@@ -1,0 +1,22 @@
+.header-container {
+  background-color: transparent;
+
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.tittle-container {
+  display: flex;
+  flex-direction: column;
+}
+
+.title-container h1 {
+  font-size: 2.2rem;
+  font-weight: var(--bold);
+  color: var(--text-secondary);
+}
+
+.title-container p {
+  font-weight: var(--bold);
+}
