@@ -5,7 +5,9 @@ export default function ThemeToggle({ isDark, toggleTheme }) {
   return (
     <div className="toggle-container">
       {/* Por que label e n <p>? R: Explicado no gemini */}
-      <span className="toggle-labble">Dark Mode</span>
+      <span className={`toggle-labble ${isDark ? "dark-active" : ""}`}>
+        Dark Mode
+      </span>
 
       <button
         className="toggle-button"

@@ -1,5 +1,6 @@
 .card-container {
   background-color: var(--card-bg);
+  transition: background-color 0.3s ease;
 
   /* Conferir melhor depois sobre as bordas */
   border-top: 4px solid red;
@@ -88,4 +89,10 @@
 
 .card-container.youtube {
   border-top-color: hsl(348, 97%, 39%);
+}
+
+.card-container:hover {
+  cursor: pointer;
+  background-color: var(--card-bg-hover);
+  transform: translateY(-5px);
 }

@@ -1,0 +1,71 @@
+.overview-card-container {
+  background-color: var(--card-bg);
+  transition: background-color 0.3s ease;
+  padding: 1.5rem;
+  border-radius: 5px;
+
+  /* Ligando o Grid */
+  display: grid;
+
+  /* Tamanho das Colunas (EIXO X) */
+  /* "1fr 1fr" = crie duas colunas e dê 1fração de espaço (50%/50%) */
+  grid-template-columns: 1fr 1fr;
+
+  /* Tamanho das colunas (EIXO Y) */
+  grid-template-rows: auto auto;
+  row-gap: 1.5rem; /* cria o distanciamento vertical */
+}
+
+/* Posicionamento das peças */
+/* Por padrão já ficam alinhados à esquerda */
+
+.card-name {
+  font-weight: var(--bold);
+}
+
+.card-number {
+  font-size: 2rem;
+  font-weight: var(--bold);
+  color: var(--text-secondary);
+
+  /* Para tirar o desalinhamento entre number e update // Compreender melhor dps */
+  margin: 0;
+  line-height: 1;
+  align-self: end;
+}
+
+.card-social-media-logo {
+  /* Empura o item para o final (direita) da célula */
+  justify-self: end;
+}
+
+.card-update {
+  justify-self: end;
+  align-self: end; /* Empurra para baixo */
+
+  margin: 0;
+  line-height: 1;
+
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.card-update.up p {
+  color: var(--green500);
+  font-weight: var(--bold);
+  font-size: 1.2rem;
+}
+
+.card-update.down p {
+  color: var(--red500);
+  font-weight: var(--bold);
+  font-size: 1.2rem;
+}
+
+.overview-card-container:hover {
+  cursor: pointer;
+  background-color: var(--card-bg-hover);
+  /* Feedback visual bom // da um "pulo" */
+  transform: translateY(-3px);
+}

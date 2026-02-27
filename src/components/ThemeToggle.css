@@ -10,6 +10,10 @@
   font: 0.9rem;
 }
 
+.toggle-labble.dark-active {
+  color: var(--text-secondary);
+}
+
 .toggle-button {
   border: none;
   cursor: pointer;
